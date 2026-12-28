@@ -1,0 +1,46 @@
+# Adds a theme to the list after the owner of this repository approves it.
+name: Publish an approved theme
+on:
+  issue_comment:
+    types: [created]
+permissions: {}
+jobs:
+  publish:
+    # market.py checks this again, and that the approved theme is the one in the issue.
+    if: >-
+      !github.event.issue.pull_request
+      && github.event.comment.user.login == github.repository_owner
+      && github.event.comment.author_association == 'OWNER'
+      && startsWith(github.event.comment.body, '/approve ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+    env:
+      REPLY: ${{ runner.temp }}/reply.md
+      ISSUE: ${{ github.event.issue.number }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Add it to the list
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Two approvals at once: the slower one starts again from the new list.
+          for try in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            rm -f "$REPLY"
+            python3 market.py publish
+            python3 -m unittest
+            if git diff --quiet; then exit 0; fi
+            git commit -qm "Add the theme from issue $ISSUE" -- themes.json
+            if git push -q origin HEAD:main; then exit 0; fi
+          done
+          exit 1
+      - run: if [ -f "$REPLY" ]; then gh issue comment "$ISSUE" --body-file "$REPLY"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}

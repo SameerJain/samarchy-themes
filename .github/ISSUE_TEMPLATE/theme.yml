@@ -1,0 +1,19 @@
+name: Share a theme
+description: Click Share on one of your themes in Samarchy. It fills this in for you.
+title: "Theme: "
+body:
+  - type: textarea
+    id: theme
+    attributes:
+      label: Theme code
+      description: Samarchy fills this in. It has the name, the colors and which built-in wallpaper to use.
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you share
+      options:
+        - label: I made this theme, and anyone may use and change it. My GitHub name will be shown with it.
+          required: true

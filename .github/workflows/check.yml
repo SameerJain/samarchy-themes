@@ -1,0 +1,30 @@
+# Looks at each shared theme and replies with what it found. It can't change the list.
+name: Check a shared theme
+on:
+  issues:
+    types: [opened, edited]
+permissions: {}
+concurrency:
+  group: check-${{ github.event.issue.number }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Text from the issue is never put in a command. market.py reads it from the event file.
+      - run: python3 market.py check
+        env:
+          REPLY: ${{ runner.temp }}/reply.md
+      - run: if [ -f "$REPLY" ]; then gh issue comment "$ISSUE" --edit-last --create-if-none --body-file "$REPLY"; fi
+        env:
+          REPLY: ${{ runner.temp }}/reply.md
+          ISSUE: ${{ github.event.issue.number }}
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
