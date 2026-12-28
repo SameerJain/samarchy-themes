@@ -18,7 +18,6 @@ jobs:
       contents: write
       issues: write
     env:
-      REPLY: ${{ runner.temp }}/reply.md
       ISSUE: ${{ github.event.issue.number }}
       GH_REPO: ${{ github.repository }}
     steps:
@@ -26,6 +25,8 @@ jobs:
         with:
           ref: main
       - name: Add it to the list
+        env:
+          REPLY: ${{ runner.temp }}/reply.md
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -44,3 +45,4 @@ jobs:
       - run: if [ -f "$REPLY" ]; then gh issue comment "$ISSUE" --body-file "$REPLY"; fi
         env:
           GH_TOKEN: ${{ github.token }}
+          REPLY: ${{ runner.temp }}/reply.md
