@@ -1,4 +1,35 @@
 {
  "version": 1,
- "themes": []
+ "themes": [
+  {
+   "name": "Harbor Light",
+   "by": "SameerJain",
+   "wallpaper": "tokyo-night",
+   "colors": {
+    "background": "#0d1b24",
+    "foreground": "#d6e2e6",
+    "accent": "#5fb3b3",
+    "cursor": "#f2b880",
+    "selection_background": "#23404d",
+    "selection_foreground": "#eaf4f4",
+    "color0": "#13262f",
+    "color1": "#e5737d",
+    "color2": "#7fbf9b",
+    "color3": "#e8c07d",
+    "color4": "#6fa8dc",
+    "color5": "#b490d0",
+    "color6": "#5fb3b3",
+    "color7": "#b9c9ce",
+    "color8": "#56717c",
+    "color9": "#f08c95",
+    "color10": "#9ad4b3",
+    "color11": "#f4d399",
+    "color12": "#8fc0ec",
+    "color13": "#cba9e4",
+    "color14": "#7fd0d0",
+    "color15": "#eef5f6"
+   },
+   "issue": 1
+  }
+ ]
 }
