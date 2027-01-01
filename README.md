@@ -1,5 +1,7 @@
 # Samarchy themes
 
+![The Samarchy theme picker](docs/picker.png)
+
 Themes made by people who use [Samarchy](https://github.com/SameerJain/samarchy). Open Samarchy and
 click **Get themes** to see and install them.
 
